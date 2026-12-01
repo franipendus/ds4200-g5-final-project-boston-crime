@@ -165,8 +165,8 @@ footer {
   #map1 { width: 100%; height: 450px; }
 }
 
-/* Resources page */
-.resources-intro { color: #555; margin-top: -0.5rem; }
+/* Resources page (uses the theme variables at the top) */
+.resources-intro { color: var(--muted); margin-top: -0.5rem; }
 .resource-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -178,30 +178,30 @@ footer {
   flex-direction: column;
   align-items: flex-start;
   padding: 1.5rem;
-  border: 1px solid #ddd;
-  border-radius: 10px;
-  background: #fafafa;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
-  transition: box-shadow 0.15s, transform 0.15s;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: transform 0.15s, border-color 0.15s;
 }
-.resource-card:hover { box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); transform: translateY(-2px); }
-.resource-card h2 { font-size: 1.15rem; line-height: 1.3; margin: 0.75rem 0 0.5rem; }
-.resource-card p { margin: 0 0 1.25rem; color: #444; flex: 1; }
+.resource-card:hover { transform: translateY(-2px); border-color: var(--amber); }
+.resource-card h2 { font-size: 1.15rem; margin: 0.75rem 0 0.5rem; }
+.resource-card p { margin: 0 0 1.25rem; color: var(--muted); flex: 1; }
 .resource-badge {
-  padding: 0.15rem 0.5rem;
-  border-radius: 4px;
-  background: #c0392b;
-  color: #fff;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  background: var(--amber);
+  color: var(--night);
   font-size: 0.75rem;
-  font-weight: bold;
+  font-weight: 700;
   letter-spacing: 0.05em;
 }
 .resource-button {
-  padding: 0.5rem 1rem;
-  border-radius: 6px;
-  background: #222;
+  padding: 0.5rem 1.1rem;
+  border-radius: 999px;
+  background: var(--night);
   color: #fff;
   text-decoration: none;
   font-weight: 600;
 }
-.resource-button:hover { background: #444; }
+.resource-button:hover { background: var(--blue); }
