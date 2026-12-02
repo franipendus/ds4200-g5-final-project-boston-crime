@@ -16,9 +16,10 @@ DS4200 final project website: Boston crime incident reports, Sep 2017 - Aug 2018
 ## Folders
 
 - `charts/` holds Altair charts  
-- `data/` holds data files that pages load (Map 1 uses `data/map1.json`)
-- `js/` holds page scripts (`charts.js` draws the Altair charts, `map1.js` draws Map 1)
+- `data/` holds data files that pages load (Map 1 uses `data/map1.json`, the density map uses `data/density_map.json`)
+- `js/` holds page scripts (`charts.js` draws the Altair charts, `map1.js` draws Map 1, `density_map.js` draws the density map)
 - `Project/` holds the notebooks that make the charts, plus `crime.csv`
+- Viz 7 (`Project/viz7.ipynb`) compares three school years, so it reads the full Kaggle download saved as `Project/crime 2.csv` ([Kaggle](https://www.kaggle.com/datasets/ankkur13/boston-crime-data)). That file is too big to commit and is in `.gitignore`.
 
 ## Colors
 

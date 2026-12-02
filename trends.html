@@ -26,13 +26,15 @@
   <main>
     <h1>Trends</h1>
 
-    <!-- Viz 7: replace the placeholder div with <div id="viz7" class="chart"></div>
-         and add embedChart("viz7", "charts/viz7.json") at the bottom of the page (see README) -->
     <section class="viz">
-      <h2>Viz 7: [Title]</h2>
-      <div class="placeholder">Viz 7 goes here</div>
-      <p>[Takeaway paragraph for Viz 7.]</p>
+      <h2>Viz 7: Incidents by month across three school years</h2>
+      <div id="viz7" class="chart"></div>
+      <p>This visualization helps answer the question "does crime near the NEU Boston campus follow the school year?" The answer is that it follows the seasons more than the academic calendar, and the same pattern repeats every year. Citywide, which users can see by switching the dropdown, incidents fall from a high in late summer and early fall to a low in February or March (about 40 to 44 incidents per day) and climb back up through the summer. Near campus, the spring semester was the quietest part of every school year, with about 1.2 to 1.6 incidents per day, compared to about 1.8 to 1.9 in the summer. If more students on campus meant more crime, we would expect the summer, when fewer students are around, to be quieter, but it was the busiest part of the year in two of the three years and never the quietest, with the highest month in 2017-18 being July (78 incidents, about 2.5 per day). Further, crime within half a mile of Snell dropped by about 25% over the three years (732 to 551 incidents), faster than the roughly 10% drop citywide (19,962 to 17,989), with the biggest drops in robbery (69 to 38), residential burglary (92 to 51), and auto theft (52 to 24), while larceny stayed the most common offense every year. However, we must note that near campus each month only has between 22 and 88 incidents, so single months jump around and should not be read too closely, which is why users can click a school year in the legend to follow one line at a time. Also, the semester shading uses the 2017-18 calendar for all three years, and short breaks like spring break and Thanksgiving are too short to show up in monthly data. All in all, the key takeaway here is that students should be more aware during the warmer months, especially in the summer and early fall, while the spring semester tends to be the quietest time to walk home.</p>
     </section>
+
+    <script>
+      embedChart("viz7", "charts/trends.json");
+    </script>
 
   </main>
 
