@@ -54,12 +54,22 @@
       <p>Incidents in Boston are concentrated rather than spread evenly. The densest clusters are downtown and in the South End and Back Bay. The South End district (D4) has the most incidents of any police district (3,438). Washington Street (903) and Boylston Street (810) are the streets with the most reported incidents, followed by Blue Hill Avenue, Newbury Street and Massachusetts Avenue. Close to campus, 1,197 incidents happened within 1 km of Northeastern. More than half of those (672) were larceny, meaning theft of unattended property rather than violent crime. Filtering by hour and day shows how these hotspots grow in the evening. For students, the main risk near campus is theft, so it's worth keeping an eye on your belongings in busy areas like Huntington Avenue and Back Bay.</p>
     </section>
 
-    <!-- Map 2: replace the placeholder div with <div id="map2" class="chart"></div>
-         and add embedChart("map2", "charts/map2.json") at the bottom of the page (see README) -->
     <section class="viz">
-      <h2>Map 2: [Title]</h2>
-      <div class="placeholder">Map 2 goes here</div>
-      <p>[Takeaway paragraph for Map 2.]</p>
+      <h2 style="font-weight: normal">Map 2: <b>Where Incidents Concentrate Near Campus</b>, Sep 2017 - Aug 2018</h2>
+      <div id="density-count"></div>
+      <div class="map-controls">
+        <span>Show:</span>
+        <div class="period-toggle">
+          <label><input type="radio" name="period" value="all" checked> All hours</label>
+          <label><input type="radio" name="period" value="day"> Day (6 AM – 6 PM)</label>
+          <label><input type="radio" name="period" value="night"> Night (6 PM – 6 AM)</label>
+        </div>
+      </div>
+      <div class="map-row">
+        <div id="density-map"></div>
+        <div id="density-legend" class="map-legend"></div>
+      </div>
+      <p>This visualization helps answer the question "where exactly does crime cluster around the NEU Boston campus?" The answer is that it is not spread evenly across the half-mile ring, but concentrated in a handful of blocks along the busy streets near its edge. According to the map, the hexagon containing Snell Library has no reported incidents, which matches Viz 5 and is likely because on-campus incidents are handled by NUPD and are not included in this Boston Police Department data. The busiest hexagons inside the ring are on Massachusetts Ave (51 incidents, or about 2,260 per square mile) and Westland Ave (49), followed by Columbus Ave (39) and Shawmut Ave (34), all about 0.4 miles from Snell, and the six darkest hexagons alone hold close to 40% of the incidents in the ring. The closest hotspot to campus is on Huntington Ave, about 0.16 miles from Snell, with 33 incidents, mostly larceny. Further, switching to night shows how this pattern shifts: that Huntington Ave hexagon drops from 30 incidents during the day to only 3 at night, while Massachusetts Ave (22) and Columbus Ave (20) become the busiest hexagons. Larceny is the most common offense in nearly every hotspot, although the Shawmut Ave hexagon is led by aggravated assault. Panning out also shows that the ring is surrounded by even busier areas, including the busiest hexagon in all of Boston (340 incidents, mostly larceny) on Boylston St in Back Bay, about 0.74 miles from Snell. However, we must note that this data is based on counts, not rates. Because there is no foot traffic data, busy streets like Massachusetts Ave may look more dangerous just because more people are there, and many reports are recorded at the same block or intersection, which can make a single hexagon stand out. All in all, the key takeaway here is that the blocks right around Snell are relatively quiet, especially at night, but students should be more aware once they reach Massachusetts Ave, Columbus Ave, and Shawmut Ave, especially at night.</p>
     </section>
 
     <section class="viz">
@@ -69,6 +79,7 @@
     </section>
 
     <script src="js/map1.js"></script>
+    <script src="js/density_map.js"></script>
     <script>
       embedChart("viz6", "charts/streets.json");
     </script>
