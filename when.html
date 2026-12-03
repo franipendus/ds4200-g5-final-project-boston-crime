@@ -38,13 +38,12 @@
       <p>Incidents follow a daily rhythm. They're lowest around 5 a.m. and climb through the day to a peak in the late afternoon and early evening. The single busiest hour of the week is Friday at 5 p.m. (192 incidents), and weekdays between 4 and 7 p.m. are consistently the darkest part of the grid. Weekends look different after midnight. Between midnight and 4 a.m., Saturdays and Sundays average about 60% more incidents than weekdays, which reflects late-night activity. For students, the takeaway is that the riskiest times aren't the middle of the night. They're the busy commuting and evening hours when the most people are out.</p>
     </section>
 
-    <!-- Viz 4: replace the placeholder div with <div id="viz4" class="chart"></div>
-         and add embedChart("viz4", "charts/viz4.json") at the bottom of the page (see README) -->
     <section class="viz">
-      <h2>Viz 4: [Title]</h2>
-      <div class="placeholder">Viz 4 goes here</div>
-      <p>[Takeaway paragraph for Viz 4.]</p>
+      <h2>Viz 4: Incidents per hour by part of the week</h2>
+      <div id="viz4" class="chart"></div>
+      <p>This visualization helps answer the question "which part of the week is the riskiest time to walk home near the NEU Boston campus?" To make windows of different lengths comparable, each window's incidents are divided by the number of hours it covers and then compared with the average hour of the year, so 1× is a typical hour, 1.4× is 40% more incidents per hour, and 0.5× is half as many. According to the chart, the busiest windows near campus are weekend daytimes (1.4×, 113 incidents) and weekend evenings (1.3×, 50 incidents), followed by weekday evenings (1.1×) and weekday daytimes (1.0×). The late night is the quietest time by far, with weekday late nights at only 0.5× and weekend late nights at 0.7×. In real terms, there was about one incident every 11 hours within half a mile of Snell on weekend days, compared to about one every 33 hours on weekday late nights. Further, comparing the filled and hollow dots shows that near campus mostly follows the citywide pattern, with weekend evenings at 1.3× in both, except on weekend daytimes, which are much busier near campus (1.4×) than citywide (1.0×). Weekend late nights are also busier than weekday late nights in both areas, which matches the late-night weekend increase in Viz 2. However, we must note that these are incidents per hour, not per person, so the late night may look safer partly because fewer people are out, and Viz 3 shows that a larger share of late-night incidents are violent. Also, some windows near campus have small counts, like 27 incidents on weekend late nights, so small differences between windows should not be read too closely. All in all, the key takeaway here is that the most incidents per hour near campus happen on weekend days and evenings, while late nights have the fewest, but students walking home late should still stay aware since the crimes that do happen then are more likely to be violent.</p>
     </section>
+
 
     <script>
       embedChart("viz1", "charts/calendar.json");
