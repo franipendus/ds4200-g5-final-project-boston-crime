@@ -12,6 +12,12 @@ All color pairs below were checked for colorblind safety.
 DAY = '#C17F00'     # amber
 NIGHT = '#2E66B0'   # blue
 
+# Three time-of-day periods (Viz 3 and Viz 4): daytime keeps the day amber,
+# and the night splits into a lighter evening blue and a darker late-night blue
+EVENING = '#6496DA'      # 6 PM - midnight
+LATE_NIGHT = '#2C4FA0'   # midnight - 6 AM
+PERIOD_COLORS = {'Daytime': DAY, 'Evening': EVENING, 'Late night': LATE_NIGHT}
+
 # Selection (e.g. the Viz 6 brush)
 HIGHLIGHT = NIGHT   # selected marks
 MUTED = '#C9CED6'   # unselected marks
