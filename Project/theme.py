@@ -28,6 +28,10 @@ REFERENCE = '#4D5766'
 # Heatmaps and other "how much crime" scales: one hue, light = few, dark = many
 SEQUENTIAL_SCHEME = 'blues'
 
+# Same idea using the site's own colors: pale blue -> site blue (--blue) -> night navy (--night)
+# Use as alt.Scale(range=SEQUENTIAL_COLORS) (Viz 1 and Viz 2 heatmaps)
+SEQUENTIAL_COLORS = ['#eef3fa', '#2E66B0', '#12304d']
+
 # Offense types: the same colors Map 1 uses (data/map1.json)
 OFFENSE_COLORS = {
     'Aggravated Assault': '#4C78A8',
