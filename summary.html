@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Summary</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav>
+    <a class="brand" href="index.html">Walking Home Safely</a>
+    <a href="index.html">Home</a>
+    <a href="what.html">What</a>
+    <a href="when.html">When</a>
+    <a href="where.html">Where</a>
+    <a href="walk-home.html">The Walk Home</a>
+    <a href="trends.html">Trends</a>
+    <a href="summary.html" class="active">Summary</a>
+    <a href="resources.html">Resources</a>
+  </nav>
+
+  <main>
+    <h1>Summary</h1>
+
+    <p>This project looked at when and where serious crime happens near Northeastern's Boston campus. We used Boston Police Department Part One incident reports from September 2017 through August 2018. Taken together, the visualizations show that the risk of walking home depends less on reputation and more on the time of day, the type of crime, and how far you are from campus.</p>
+
+    <section class="viz">
+      <h2>What we learned</h2>
+      <p><b>What happens.</b> Most crime near campus is theft. Larceny and larceny from motor vehicles make up about 64% of offenses within half a mile of Snell Library. The mix changes after dark, though. Violent crimes (robbery, aggravated assault and homicide) are about 30% of nighttime incidents but only 13% of daytime incidents. Robbery shows the biggest jump, from 7 incidents during the day to 31 at night. This shift toward violent crime at night is larger near campus than it is citywide.</p>
+      <p><b>When it happens.</b> Crime follows how many people are out. Incidents peak in the late afternoon and early evening, and the single busiest hour of the week is Friday at 5 p.m. Incidents are lowest around 5 a.m. Weekend daytimes and evenings have the most incidents per hour near campus, and late nights have the fewest. Across the year, crime rises in the summer and early fall and falls to its lowest in February and March. The quietest days were storms and holidays, such as the March 13, 2018 nor'easter. Looking across three school years, crime follows the seasons more than the academic calendar: summer was never the quietest period, even with fewer students around.</p>
+      <p><b>Where it happens.</b> Crime is concentrated, not spread evenly. The blocks right around Snell are relatively quiet, likely because on-campus incidents go to NUPD rather than the Boston Police. Crime clusters along busy streets near the edge of the half-mile ring, including Massachusetts Ave, Huntington Ave, Columbus Ave, Shawmut Ave and Tremont St. The six busiest hexagons hold close to 40% of the incidents in the ring. The top streets also change with the hour. Huntington Ave is a daytime larceny hotspot, while Massachusetts Ave leads between 10 p.m. and 2 a.m.</p>
+      <p><b>The walk home itself.</b> Crime increases as you walk away from campus, but gradually. Crime is about 35–40% denser per square mile once you pass the edge of campus, and nighttime crime starts to rise about 0.15 miles from Snell.</p>
+      <p><b>Overall.</b> During the day, the main risk near campus is having something stolen, especially on busy streets like Huntington Ave. At night there are fewer incidents, but a larger share of them are violent, and they cluster along a few main streets just off campus. Students walking home late should keep their valuables out of sight, stay alert once they leave campus, and walk with others when they can. Crime near campus also fell by about 25% over the three school years we looked at (732 to 551 incidents), faster than the roughly 10% drop citywide.</p>
+    </section>
+
+    <section class="viz">
+      <h2>Limitations and future work</h2>
+      <p>The biggest limitation is that we could only compare counts, not rates. Without foot-traffic or population data, busy streets like Massachusetts Ave and Huntington Ave may look more dangerous simply because more people are on them. Future work could add pedestrian counts, MBTA ridership or cell-phone mobility data to calculate risk per person rather than per area.</p>
+      <p>The data also leaves out incidents handled by NUPD and crimes that were never reported. Combining Boston Police data with NUPD's public crime logs would give a more complete picture of on-campus safety and would fill the gap right around Snell.</p>
+      <p>Our analysis covers mostly one school year, and some time windows near campus have small counts. Extending it to more recent years would show whether the 25% drop near campus has continued. It would also make the patterns more reliable and could capture post-pandemic changes in how people move around the city.</p>
+      <p>Finally, the project could become a practical tool for students. One idea is a route planner that suggests a walking path home from Snell based on the time of day and recent incidents. Lighting, Blue Light emergency phones, NUPD escort routes and open businesses could be layered on as protective factors. The same approach could also be applied to other Northeastern campuses or other Boston universities to compare how student neighborhoods differ.</p>
+    </section>
+
+  </main>
+
+  <footer>
+    DS4200 Final Project · <a href="https://github.com/eavonkirchbach" target="_blank" rel="noopener">Erika</a>, <a href="https://github.com/NeelChandwani1" target="_blank" rel="noopener">Neel</a>, <a href="https://github.com/franipendus" target="_blank" rel="noopener">Frani</a>, <a href="https://github.com/torner-i" target="_blank" rel="noopener">Ignacio</a>
+  </footer>
+</body>
+</html>
