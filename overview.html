@@ -16,29 +16,42 @@
 <body>
   <nav>
     <a class="brand" href="index.html">Walking Home Safely</a>
+    <a href="index.html">Home</a>
     <a href="overview.html" class="active">Boston Overview</a>
     <a href="where.html">Where</a>
     <a href="what.html">What</a>
     <a href="when.html">When</a>
     <a href="walk-home.html">The Walk Home</a>
-    <a href="trends.html">Trends</a>
-    <a href="summary.html">Summary</a>
+    <a href="summary.html">Takeaways</a>
     <a href="resources.html">Resources</a>
   </nav>
   <main>
     <h1>Boston Overview</h1>
+    <p class="data-line">Data: Boston Police Department crime incident reports, Sep 2017 – Aug 2018 (the first chart goes back to Sep 2015)</p>
     <p class="scope-note">This page covers <b>all of Boston</b> and all serious (UCR Part One) incidents, to set the scene. The pages after it zoom in to the half mile around Snell Library.</p>
+
+    <section class="viz">
+      <h2>Incidents by month, Sep 2015 – Aug 2018</h2>
+      <div id="viz7" class="chart"></div>
+      <p class="takeaway"><b>Takeaway:</b> Crime follows the seasons more than the school year: it's highest in summer and early fall and lowest in late winter and spring.</p>
+      <p>This is the only chart that goes back to 2015. We added two earlier school years here to check whether the 2017–18 patterns repeat. Across Boston, incidents fall from a high in late summer and early fall to a low in February or March, then climb back up every year. Switch the dropdown to near campus to see that the spring semester was the quietest part of every year, and that crime within half a mile of Snell fell about 25% over the three years (732 to 551 incidents), faster than the roughly 10% drop citywide. Click a year in the legend to follow one line.</p>
+      <p class="chart-note">The semester shading uses the 2017–18 calendar for all three years, and short breaks like spring break and Thanksgiving are too short to show up in monthly data.</p>
+    </section>
 
     <section class="viz">
       <h2>Incidents by date</h2>
       <div id="viz1" class="chart"></div>
-      <p>Boston averaged about 47 reported Part One incidents a day between September 2017 and August 2018. The calendar shows a clear seasonal pattern. Incidents rise in summer and early fall, with July (1,654) and September (1,620) the busiest months, and fall to their lowest in February and March. The quietest single days line up with storms and holidays. March 13, 2018, the day of a nor'easter, had the fewest incidents (16). The January 4 "bomb cyclone" (17), Christmas Day (21) and Thanksgiving (22) were close behind. The busiest day was September 23, 2017, with 77 incidents, right as students were settling into the fall semester. The pattern suggests that crime follows how many people are out and about: warm weather and busy streets bring more incidents, and staying in during a blizzard brings fewer. Switching the crime type toggle to street crime (robbery, aggravated assault, homicide, pickpocketing and purse snatching) shows the same seasonal shape at a smaller scale, about 10 incidents a day, with the busiest day again on September 23, 2017 (26).</p>
+      <p class="takeaway"><b>Takeaway:</b> Crime in Boston rises in summer and early fall and drops in winter, and the quietest days were storms and holidays.</p>
+      <p>This calendar shows every single date of the year, one square per day, so it answers which days and seasons are busiest. Boston averaged about 47 serious incidents a day, with July (1,654) and September (1,620) the busiest months and February and March the quietest. The quietest day was the March 13, 2018 nor'easter (16 incidents), and the busiest was September 23, 2017 (77), right as the fall semester got going. Street crime follows the same seasonal shape at about 10 incidents a day.</p>
+      <p class="chart-note">Grey squares with a line through them are dates that don't exist, like February 30.</p>
     </section>
 
     <section class="viz">
       <h2>Incidents by day of week and hour</h2>
       <div id="viz2" class="chart"></div>
-      <p>Incidents follow a daily rhythm. They're lowest around 5 a.m. and climb through the day to a peak in the late afternoon and early evening. The single busiest hour of the week is Friday at 5 p.m. (192 incidents), and weekdays between 4 and 7 p.m. are consistently the darkest part of the grid. Weekends look different after midnight. Between midnight and 4 a.m., Saturdays and Sundays average about 60% more incidents than weekdays, which reflects late-night activity. For students, the takeaway is that the riskiest times aren't the middle of the night. They're the busy commuting and evening hours when the most people are out. Street crime flips this pattern. Its busiest hours are between midnight and 3 AM on weekends, led by Saturday at 2 AM (50 incidents), and 56% of street crime happens at night (6 PM to 6 AM), compared with 44% of all crime. Times are local clock time, so the two daylight saving switches each year only shift a handful of incidents by an hour and don't change the pattern.</p>
+      <p class="takeaway"><b>Takeaway:</b> Most crime happens in the late afternoon and early evening, but street crime peaks after midnight on weekends.</p>
+      <p>Unlike the calendar above, which shows each date separately, this heatmap adds up the whole year by day of the week and hour, so it shows a typical week. All crime is lowest around 5 AM and busiest on weekdays from 4 to 7 PM, with Friday at 5 PM the single busiest hour (192 incidents). Street crime flips this: its busiest hours are midnight to 3 AM on weekends, led by Saturday at 2 AM (50), and 56% of it happens at night, compared with 44% of all crime.</p>
+      <p class="chart-note">Times are local clock time, so the two daylight saving switches each year only shift a handful of incidents by an hour.</p>
     </section>
 
     <section class="viz">
@@ -66,11 +79,14 @@
           <button id="none" type="button">None</button>
         </div>
       </div>
-      <p>Incidents in Boston are concentrated rather than spread evenly. With all crime shown, the densest clusters of dots are downtown and in Back Bay and the South End, and lines of dots trace the city's main streets. In this view, street crime is orange and non-street crime is light blue, and picking street or non-street crime in the toggle colors the dots by offense instead. Washington Street (903 incidents) and Boylston Street (810) have the most, followed by Blue Hill Avenue (419), Newbury Street (353) and Massachusetts Avenue (328), although Washington Street is also one of the longest streets in Boston, which adds to its count. Switching the crime type toggle pulls these clusters apart. Non-street crime, which is mostly theft, stays packed into the shopping streets of Back Bay and downtown, with Boylston Street (704) and Newbury Street (344) near the top. Street crime is spread more widely and shifts south, with Blue Hill Avenue (133) and Dorchester Avenue (91) joining Washington Street (183) at the top, while Newbury Street drops out of the top streets entirely. Around the Northeastern pin, the dots follow Huntington Avenue and Massachusetts Avenue, which the Where page looks at more closely. However, we must note that many reports share the same block or intersection coordinates, so one dot can hide several incidents stacked on top of each other, which is why the Where page counts incidents in hexagons instead. All in all, the key takeaway here is that the places with the most theft and the places with the most street crime are not the same, so students should watch their belongings in busy shopping areas like Back Bay and stay most alert on the streets where street crime clusters.</p>
+      <p class="takeaway"><b>Takeaway:</b> Theft and street crime cluster in different places: theft on the shopping streets of Back Bay and downtown, street crime further south.</p>
+      <p>With all crime shown, street crime is orange and non-street crime is light blue, and the densest clusters are downtown, in Back Bay and in the South End, led by Washington St (903 incidents) and Boylston St (810). Non-street crime, mostly theft, stays on shopping streets like Boylston St (704) and Newbury St (344). Street crime shifts south, to Washington St (183), Blue Hill Ave (133) and Dorchester Ave (91). Around the Northeastern pin, the dots follow Huntington Ave and Massachusetts Ave, which the <a href="where.html">Where</a> page looks at more closely.</p>
+      <p class="chart-note">Many reports share the same block or intersection coordinates, so one dot can hide several incidents (the Where page counts them in hexagons instead). Long streets like Washington St also collect more incidents partly because of their length.</p>
     </section>
 
     <script src="js/map1.js"></script>
     <script>
+      embedChart("viz7", "charts/trends.json");
       embedChart("viz1", "charts/calendar.json", { crimeToggle: true });
       embedChart("viz2", "charts/weekly.json", { crimeToggle: true });
     </script>

@@ -10,13 +10,13 @@
 <body>
   <nav>
     <a class="brand" href="index.html">Walking Home Safely</a>
+    <a href="index.html" class="active">Home</a>
     <a href="overview.html">Boston Overview</a>
     <a href="where.html">Where</a>
     <a href="what.html">What</a>
     <a href="when.html">When</a>
     <a href="walk-home.html">The Walk Home</a>
-    <a href="trends.html">Trends</a>
-    <a href="summary.html">Summary</a>
+    <a href="summary.html">Takeaways</a>
     <a href="resources.html">Resources</a>
   </nav>
 
@@ -28,11 +28,40 @@
   </header>
 
   <main>
-    <p>Students from around the world come to Boston for the many schools the city offers, one of them being Northeastern, which sits between Back Bay, Fenway, and Roxbury Crossing. For a lot of students, especially those new to Boston or even America, getting home safely after a late class or study session at Snell Library can be a real worry. However, most students' perception about which streets and times are more dangerous comes from word of mouth, passing stories, or reputation, not real evidence. In order to change this walk home from a guessing game to a truly safe route, our project looks at when and where crimes happen around campus, and how this changes by time of day, day of the week, and type of crime, using Boston Police's crime data. We only consider the most serious crimes and those that will most commonly affect students on their walks home. Through these visualizations, we aim to give students a clearer picture of their surroundings, so they can make smarter choices about their routes and timing, and feel more comfortable navigating the streets of Boston.</p>
+    <p>Students from around the world come to Boston for the many schools the city offers, one of them being Northeastern, which sits between Back Bay, Fenway, and Roxbury Crossing. For a lot of students, especially those new to Boston or even America, getting home safely after a late class or study session at Snell Library can be a real worry. However, most students' perception about which streets and times are more dangerous comes from word of mouth, passing stories, or reputation, not real evidence. In order to change this walk home from a guessing game to a truly safe route, our project looks at when and where crimes happen around campus, and how this changes by time of day, day of the week, and type of crime, using Boston Police's crime data. We only consider the most serious crimes and those that will most commonly affect students on their walks home. Through these visualizations, we aim to give students a clearer picture of their surroundings, so they can make smarter choices about their routes and timing, and feel more comfortable navigating the streets of Boston. Keep in mind that this data only shows crimes that were reported to the police, so the real amount of crime is likely higher.</p>
+
+    <aside class="notice">
+      <h2>Before you start</h2>
+      <ul>
+        <li><b>Off-campus data only.</b> This is Boston Police data. Incidents on Northeastern's campus are handled by Northeastern University Police (NUPD) and aren't included, so the site really shows what happens once you leave campus.</li>
+        <li><b>Counts, not risk.</b> The charts count incidents. We have no foot-traffic or population data, so busy streets can look more dangerous just because more people are on them.</li>
+        <li><b>Data from 2017–18.</b> Our data covers September 2017 to August 2018 (the first chart on Boston Overview goes back to 2015). Crime patterns may have changed since then.</li>
+        <li><b>Small samples.</b> Near campus, some views have only a few dozen incidents, like the 73 street crimes at night or the 116 street crimes within half a mile. Treat small differences in those views as rough patterns.</li>
+        <li><b>Day and night.</b> Day is 6 AM–6 PM and night is 6 PM–6 AM. Sunset in Boston moves from about 4:15 PM in December to about 8:25 PM in June, so some winter "day" incidents happened after dark.</li>
+      </ul>
+    </aside>
 
     <h2>Data</h2>
-    <p>Our data comes from the Boston Police Department's publicly released crime incident reports, available on <a href="https://www.kaggle.com/datasets/ankkur13/boston-crime-data">Kaggle</a>. The full dataset contains 327,820 rows and 17 columns, where each row is a single reported offense. Because one incident can involve several offenses, the INCIDENT_NUMBER identifier is not unique per row. Several features describe the offense at different levels of detail. OFFENSE_CODE is a specific numeric code, stored as a string to preserve leading zeros, and OFFENSE_DESCRIPTION is its plain-language equivalent, so the two carry the same information. OFFENSE_CODE_GROUP places each offense into a broader category such as Robbery or Aggravated Assault. UCR_PART groups offenses into three broader categories by using the FBI's Uniform Crime Reporting system: Part One covers serious crimes like homicide and robbery, Part Two covers less serious offenses, and Part Three and Other cover non-crime service calls and miscellaneous reports. The time-related features are also largely redundant. YEAR, MONTH, DAY_OF_WEEK, and HOUR are all derived from the full OCCURRED_ON_DATE timestamp, but having them as separate columns makes it easier to analyze patterns by season, weekday, or time of day. Location is recorded at several scales, from the police DISTRICT down to the smaller REPORTING_AREA and the specific STREET, along with latitude and longitude coordinates. The Location column simply repeats Lat and Long as a text tuple. Some records also use placeholder coordinates such as -1 or 0, which need to be handled before any mapping. Finally, SHOOTING flags whether a shooting occurred, using "Y" for yes and a blank otherwise. For our visualizations, we filter the data to incidents from September 2017 through August 2018 that are classified as UCR Part One, which covers nine offense groups: Larceny, Larceny From Motor Vehicle, Aggravated Assault, Residential Burglary, Auto Theft, Robbery, Commercial Burglary, Other Burglary, and Homicide. These filters result in a more relevant subset of 17,989 rows and 17 columns by including the most serious crimes that can affect students over a full school year.</p>
-    <p>By recording serious crimes in Boston with precise time and location information, we are able to analyze when and where incidents occur in neighborhoods where students live, study, and commute. However, the data is missing several types of relevant information. It does not record how many people were affected, whether an arrest was made, or details about victims, such as age, demographics or whether they were students. It also excludes incidents handled by university police departments and crimes that were never reported. Because there is no population or foot-traffic data, we can compare crime counts across areas but not crime rates, so busy areas may appear more dangerous than they are.</p>
+    <p>Our data is the Boston Police Department's public crime incident reports, from <a href="https://www.kaggle.com/datasets/ankkur13/boston-crime-data">Kaggle</a>. Each row is one reported offense, and one incident can have several offenses. We kept only serious crimes (UCR Part One) from September 2017 to August 2018, which leaves 17,989 rows. The table explains what each column means.</p>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr><th>Column</th><th>What it means</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>INCIDENT_NUMBER</code></td><td>The ID of the incident. It repeats when one incident has several offenses.</td></tr>
+          <tr><td><code>OFFENSE_CODE</code>, <code>OFFENSE_DESCRIPTION</code></td><td>The specific offense, as a code and in words (for example, "LARCENY THEFT FROM BUILDING").</td></tr>
+          <tr><td><code>OFFENSE_CODE_GROUP</code></td><td>A broader category, like Robbery or Aggravated Assault.</td></tr>
+          <tr><td><code>UCR_PART</code></td><td>How serious the crime is, using the FBI's system. Part One is the most serious, like homicide and robbery. We only use Part One.</td></tr>
+          <tr><td><code>OCCURRED_ON_DATE</code></td><td>The date and time it happened.</td></tr>
+          <tr><td><code>YEAR</code>, <code>MONTH</code>, <code>DAY_OF_WEEK</code>, <code>HOUR</code></td><td>The same date and time split into parts, which makes it easier to look at seasons, weekdays and hours.</td></tr>
+          <tr><td><code>DISTRICT</code>, <code>REPORTING_AREA</code>, <code>STREET</code></td><td>Where it happened, from the police district down to the street.</td></tr>
+          <tr><td><code>Lat</code>, <code>Long</code>, <code>Location</code></td><td>The map coordinates (<code>Location</code> repeats them as text). Some rows use placeholders like 0 or -1, which we drop.</td></tr>
+          <tr><td><code>SHOOTING</code></td><td>"Y" if a shooting happened, blank otherwise.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The data doesn't say how many people were affected, whether there was an arrest, or anything about victims, such as their age or whether they were students.</p>
 
     <h2 id="crime-types">Crime types</h2>
     <p>Several charts and maps have a crime type toggle with three options. Every page uses the same groups, built from the nine Part One offense groups and, for larceny, the offense description.</p>
@@ -81,21 +110,15 @@
     </div>
     <p>About 1 in 5 serious incidents is street crime, both across Boston and within half a mile of Snell Library (116 of 551). Because street crime is the smaller group, charts near campus have only a handful of street incidents in each bar or hexagon, so the street views show rough patterns.</p>
 
-    <h2>References</h2>
-    <ul>
-      <li><a href="https://www.hks.harvard.edu/publications/concentration-and-stability-gun-violence-micro-places-boston-1980-2008">The Concentration and Stability of Gun Violence at Micro Places in Boston, 1980–2008</a> (Harvard Kennedy School)</li>
-      <li><a href="https://journals.sagepub.com/doi/10.1177/0022427810384137">The Relevance of Micro Places to Citywide Robbery Trends: A Longitudinal Analysis of Robbery Incidents at Street Corners and Block Faces in Boston</a> (Journal of Research in Crime and Delinquency)</li>
-    </ul>
-
     <h2>Sections</h2>
     <ul class="section-cards">
-      <li><a href="overview.html"><b>Boston overview</b><span>Citywide incidents by date, by day and hour, and on a map</span></a></li>
+      <li><a href="overview.html"><b>Boston overview</b><span>Citywide incidents by month, by date, by day and hour, and on a map</span></a></li>
       <li><a href="where.html"><b>Where it happens</b><span>Campus hotspots and top streets</span></a></li>
       <li><a href="what.html"><b>What happens</b><span>Offense types by time of day</span></a></li>
       <li><a href="when.html"><b>When it happens</b><span>Incidents per hour by part of the week</span></a></li>
       <li><a href="walk-home.html"><b>The walk home itself</b><span>Incidents by distance from Snell</span></a></li>
-      <li><a href="trends.html"><b>Trends</b><span>Incidents by month across three school years</span></a></li>
-      <li><a href="summary.html"><b>Summary</b><span>What we learned and what could be done next</span></a></li>
+      <li><a href="summary.html"><b>Takeaways</b><span>What this means for your walk home</span></a></li>
+      <li><a href="resources.html"><b>Resources</b><span>Project documents and references</span></a></li>
     </ul>
   </main>
 

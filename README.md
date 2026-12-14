@@ -7,13 +7,12 @@ DS4200 final project website: Boston crime incident reports, Sep 2017 - Aug 2018
 | Page | Section | Visualizations |
 |---|---|---|
 | `index.html` | Home | Introduction |
-| `overview.html` | Boston overview (citywide) | Viz 1, Viz 2, Map 1 |
+| `overview.html` | Boston overview (citywide) | Viz 7, Viz 1, Viz 2, Map 1 |
 | `where.html` | Where it happens | Density map, Viz 6 |
 | `what.html` | What happens | Viz 3 |
 | `when.html` | When it happens | Viz 4 |
 | `walk-home.html` | The walk home itself | Viz 5 |
-| `trends.html` | Trends | Viz 7 |
-| `summary.html` | Summary | Findings and future work |
+| `summary.html` | Takeaways | Key findings, safety tips, limitations and future work |
 
 ## Folders
 

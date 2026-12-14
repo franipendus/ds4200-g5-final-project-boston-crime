@@ -14,23 +14,26 @@
 <body>
   <nav>
     <a class="brand" href="index.html">Walking Home Safely</a>
+    <a href="index.html">Home</a>
     <a href="overview.html">Boston Overview</a>
     <a href="where.html">Where</a>
     <a href="what.html">What</a>
     <a href="when.html">When</a>
     <a href="walk-home.html" class="active">The Walk Home</a>
-    <a href="trends.html">Trends</a>
-    <a href="summary.html">Summary</a>
+    <a href="summary.html">Takeaways</a>
     <a href="resources.html">Resources</a>
   </nav>
 
   <main>
     <h1>The Walk Home Itself</h1>
+    <p class="data-line">Data: Boston Police Department crime incident reports, Sep 2017 – Aug 2018</p>
 
     <section class="viz">
       <h2>Incidents by distance from Snell</h2>
       <div id="viz5" class="chart"></div>
-      <p>This visualization helps answer the question "does crime increase as you walk away from the NEU Boston campus?" Because the outer rings cover much more ground than the inner ones (the outermost ring is about 19 times the area of the 0.05-0.10 mile ring), the chart shows incidents per square mile instead of raw counts, and users can hover over each ring to see the counts behind each point. The answer is yes during the day, but only gradually, and much less clearly at night. According to the chart, there is almost no crime within 0.1 miles of Snell Library, the approximate center of the Boston campus, which is likely because on-campus incidents are typically handled by NUPD and are not included in this Boston Police Department data. Moving past 0.1 miles, the 0.10-0.15 mile ring is the densest ring of all during the day, at about 790 incidents per square mile (31 incidents), while at night it has only 3 incidents. Of these daytime incidents, almost all of them occurred on Huntington Ave (30 of the 31) and most were larceny (29 instances). Past that ring, daytime density rises gently, from about 210-300 incidents per square mile between 0.15 and 0.30 miles to about 390-510 between 0.30 and 0.50 miles. At night there is no steady rise: from 0.15 miles outward, density moves between about 240 and 470 incidents per square mile, with its highest point at 0.30-0.35 miles. Further, there is a line drawn for the approximate edge of campus, about 0.25 miles from Snell, which helps visualize on vs off campus crime. Taking everything inside and outside that line together, there were about 321 incidents per square mile inside campus during the day and 224 at night, compared with about 435 during the day and 319 at night outside campus, so crime is around 35-40% denser once you leave campus. However, we must note that these are counts per area, not rates per person. Because there is no foot traffic data, busy areas like Huntington Ave may look more dangerous just because more people are there. Switching the toggle to street crime changes the picture. The daytime spike at 0.10-0.15 miles almost disappears (2 street incidents), since it was mostly theft, and street crime is denser at night than during the day in every ring from 0.15 to 0.45 miles. At night, street crime is about 40% denser outside campus than inside it (about 100 versus 71 incidents per square mile). However, there are only 116 street incidents within half a mile, so each ring holds just a handful and the street view should be read as a rough pattern. Also, day and night are split at fixed times (6 AM and 6 PM), but sunset in Boston moves from about 4:15 PM in December to about 8:25 PM in June, so some winter "day" incidents happened after dark and some summer "night" incidents happened in daylight. All in all, the key takeaway here is that once ring size is accounted for, the busiest stretch near campus is the block of Huntington Ave just off campus during the day, which is mostly theft, and crime overall is 35-40% denser off campus than on it, so students should stay aware once they walk past the edge of campus, especially at night, when street crime is densest off campus.</p>
+      <p class="takeaway"><b>Takeaway:</b> Street crime is denser at night than during the day at almost every distance from Snell, so the walk home after dark deserves the most attention.</p>
+      <p>Outer rings cover much more ground than inner ones, so the chart shows incidents per square mile, and you can hover over a ring to see the raw counts. The densest ring is 0.10–0.15 miles from Snell during the day (about 790 per square mile), almost all of it larceny on Huntington Ave. Switching to street crime shows the night line above the day line in every ring from 0.15 to 0.45 miles.</p>
+      <p class="chart-note">The rings closest to Snell look quiet because on-campus incidents are handled by Northeastern University Police (NUPD) and aren't in this Boston Police data, so this chart doesn't compare on-campus and off-campus crime directly.</p>
     </section>
 
     <script>

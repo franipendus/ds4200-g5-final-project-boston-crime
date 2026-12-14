@@ -16,18 +16,19 @@
 <body>
   <nav>
     <a class="brand" href="index.html">Walking Home Safely</a>
+    <a href="index.html">Home</a>
     <a href="overview.html">Boston Overview</a>
     <a href="where.html" class="active">Where</a>
     <a href="what.html">What</a>
     <a href="when.html">When</a>
     <a href="walk-home.html">The Walk Home</a>
-    <a href="trends.html">Trends</a>
-    <a href="summary.html">Summary</a>
+    <a href="summary.html">Takeaways</a>
     <a href="resources.html">Resources</a>
   </nav>
 
   <main>
     <h1>Where It Happens</h1>
+    <p class="data-line">Data: Boston Police Department crime incident reports, Sep 2017 – Aug 2018</p>
 
     <section class="viz">
       <h2 style="font-weight: normal"><b>Where Incidents Concentrate Near Campus</b>, Sep 2017 - Aug 2018</h2>
@@ -45,13 +46,16 @@
         <div id="density-map"></div>
         <div id="density-legend" class="map-legend"></div>
       </div>
-      <p>This visualization helps answer the question "where exactly does crime cluster around the NEU Boston campus?" The answer is that it is not spread evenly across the half-mile ring, but concentrated in a handful of blocks along the busy streets near its edge. According to the map, the hexagon containing Snell Library has no reported incidents, which matches the distance from Snell chart on The Walk Home page and is likely because on-campus incidents are handled by NUPD and are not included in this Boston Police Department data. The busiest hexagons inside the ring are on Massachusetts Ave (51 incidents, or about 2,260 per square mile) and Westland Ave (49), followed by Columbus Ave (39) and Shawmut Ave (34), all about 0.4 miles from Snell, and the six darkest hexagons alone hold close to 40% of the incidents in the ring. The closest hotspot to campus is on Huntington Ave, about 0.16 miles from Snell, with 33 incidents, mostly larceny. Further, switching to night shows how this pattern shifts: that Huntington Ave hexagon drops from 30 incidents during the day to only 3 at night, while Massachusetts Ave (22) and Columbus Ave (20) become the busiest hexagons. Larceny is the most common offense in nearly every hotspot, although the Shawmut Ave hexagon is led by aggravated assault. Panning out also shows that the ring is surrounded by even busier areas, including the busiest hexagon in all of Boston (340 incidents, mostly larceny) on Boylston St in Back Bay, about 0.74 miles from Snell. However, we must note that this data is based on counts, not rates. Because there is no foot traffic data, busy streets like Massachusetts Ave may look more dangerous just because more people are there, and many reports are recorded at the same block or intersection, which can make a single hexagon stand out. Switching the toggle to street crime moves the hotspots. The busiest street-crime hexagon is on Shawmut Ave (21 incidents, mostly aggravated assault), followed by Tremont St (11, mostly robbery), Whittier St (9) and Columbus Ave (9), while the Huntington Ave hexagon near campus, which is mostly theft, fades. With only 116 street incidents in the ring, most hexagons hold just a few, so these hotspots are rough. Also, day and night are split at fixed times (6 AM and 6 PM), but sunset in Boston moves from about 4:15 PM in December to about 8:25 PM in June, so some winter "day" incidents happened after dark and some summer "night" incidents happened in daylight. All in all, the key takeaway here is that the blocks right around Snell are relatively quiet, especially at night, but students should be more aware once they reach Massachusetts Ave, Columbus Ave, and Shawmut Ave, especially at night.</p>
+      <p class="takeaway"><b>Takeaway:</b> Crime near campus clusters on a few busy streets near the edge of the half-mile ring, like Mass Ave, Westland Ave and Columbus Ave.</p>
+      <p>The busiest hexagons are on Massachusetts Ave (51 incidents) and Westland Ave (49), followed by Columbus Ave (39) and Shawmut Ave (34), and the six darkest hexagons hold close to 40% of the incidents in the ring. The closest hotspot is on Huntington Ave, about 0.16 miles from Snell (33 incidents, mostly larceny), but it nearly empties at night (30 by day, 3 at night), when Mass Ave (22) and Columbus Ave (20) lead instead. For street crime, the hotspots move to Shawmut Ave (21, mostly aggravated assault) and Tremont St (11, mostly robbery). Panning out shows even busier areas outside the ring, like a hexagon on Boylston St in Back Bay with 340 incidents.</p>
+      <p class="chart-note">The hexagon containing Snell has no reported incidents because on-campus incidents are handled by Northeastern University Police (NUPD) and aren't in this Boston Police data.</p>
     </section>
 
     <section class="viz">
       <h2>Top streets by hour of day</h2>
       <div id="viz6" class="chart"></div>
-      <p>This visualization helps answer the question "which streets near the NEU Boston campus are the most dangerous when I'm walking home?" Across all hours, Huntington Ave and Massachusetts Ave have the most crime, making up about 15% and 13.5% of incidents near campus. Of the 83 incidents on Huntington Ave, most were larceny (58 instances). However, the top streets change depending on the time of day. When selecting 10 PM to 2 AM, Massachusetts Ave moves to the top with about 18% of incidents, followed by Huntington Ave (13%) and Tremont St (9%), and Ruggles St also enters the top 10. Further, the hour chart shows that most crime near campus happens in the afternoon and early evening, with the peak at 6 PM, rather than late at night. However, we must note that the 10 PM to 2 AM window only has 77 incidents, so the streets lower on the list only have a few incidents each and should not be read too closely. Also, busy streets like Huntington Ave and Mass Ave have more people on them, so they may look more dangerous just because of foot traffic. All in all, the key takeaway here is that students walking home late at night should be most aware on Mass Ave, Huntington Ave, and Tremont St, and they can drag across the hour chart to find which streets to watch out for during the exact time they walk home.</p>
+      <p class="takeaway"><b>Takeaway:</b> Huntington Ave and Massachusetts Ave have the most crime near campus, and Mass Ave takes the lead late at night.</p>
+      <p>Across all hours, Huntington Ave (about 15% of incidents near campus) and Mass Ave (13.5%) lead, and most of Huntington Ave's 83 incidents were larceny (58). Dragging across 10 PM to 2 AM moves Mass Ave to the top (18%), followed by Huntington Ave (13%) and Tremont St (9%). The hour chart also shows that crime near campus peaks at 6 PM, not late at night. Drag across the hours you usually walk home to see which streets to watch.</p>
     </section>
 
     <script src="js/density_map.js"></script>
