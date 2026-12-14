@@ -2,5 +2,5 @@
 .ipynb_checkpoints/
 __pycache__/
 
-# Full Kaggle download (60 MB), only used by Project/viz7.ipynb; download it yourself instead of committing it
-Project/crime 2.csv
+# Full Kaggle download (60 MB), only used by Project/viz7.ipynb; committed now.
+# Project/crime 2.csv
