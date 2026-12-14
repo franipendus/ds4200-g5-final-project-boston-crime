@@ -44,3 +44,7 @@ OFFENSE_COLORS = {
     'Residential Burglary': '#FF9DA6',
     'Robbery': '#9D755D',
 }
+
+# Crime types (Map 1 with "All crime" selected): street crime stands out, non-street crime recedes.
+# Street crime = robbery, aggravated assault, homicide, pickpocketing, purse snatching
+CRIME_TYPE_COLORS = {'Street crime': '#F58518', 'Non-street crime': '#8FB2DC'}

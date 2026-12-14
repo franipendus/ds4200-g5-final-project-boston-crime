@@ -2,6 +2,9 @@
 const STYLE = "https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json";
 const HOME = [-71.0892, 42.3398]; // Northeastern University (Centennial Common)
 const START_ZOOM = 13;
+// "All crime" colors dots by crime type (same as CRIME_TYPE_COLORS in Project/theme.py);
+// "Street crime" and "Non-street crime" color them by offense instead
+const TYPE_COLORS = { street: "#F58518", other: "#8FB2DC" };
 
 fetch("data/map1.json")
   .then((r) => r.json())
@@ -48,6 +51,25 @@ fetch("data/map1.json")
       return row.querySelector("input");
     });
 
+    // Street crime = can happen to someone walking: robbery, aggravated assault, homicide,
+    // plus the two larceny types taken from a person (pickpocketing, purse snatching)
+    const STREET_GROUPS = new Set(["Robbery", "Aggravated Assault", "Homicide"]);
+    const isStreet = data.o.map((o, i) => (STREET_GROUPS.has(data.offenses[o]) ||
+      /pick-pocket|purse snatch/i.test(data.descriptions[data.d[i]])) ? 1 : 0);
+    // Shared crime type toggle (js/charts.js): "All crime", "Street crime" or "Non-street crime"
+    let type = CRIME_TYPES[0];
+    crimeToggle(document.getElementById("map1-type"), (t) => { type = t; update(); });
+
+    // Legend for the two crime type colors, shown only with "All crime"
+    const legend = document.getElementById("map1-legend");
+    legend.innerHTML =
+      `<div><span class="swatch" style="background:${TYPE_COLORS.street}"></span>Street crime</div>` +
+      `<div><span class="swatch" style="background:${TYPE_COLORS.other}"></span>Non-street crime</div>`;
+    const dotColor = () => type === "All crime"
+      ? ["match", ["get", "st"], 1, TYPE_COLORS.street, TYPE_COLORS.other]
+      : ["match", ["get", "o"], ...data.colors.flatMap((c, k) => [k, c]), "#999"];
+    const inType = (i, t) => t === "All crime" || isStreet[i] === (t === "Street crime" ? 1 : 0);
+
     const fmt = (h) => (h % 12 || 12) + (h < 12 ? " AM" : " PM");
     function update() {
       // Keep the two slider handles from crossing
@@ -60,10 +82,18 @@ fetch("data/map1.json")
       hourText.textContent = `${fmt(start)} – ${fmt(end)}`;
 
       const set = new Set(picked);
+      const inGroup = new Set();  // offense groups that have any incident of this crime type
       let n = 0;
       for (let i = 0; i < data.o.length; i++) {
+        if (!inType(i, type)) continue;
+        inGroup.add(data.o[i]);
         if (set.has(data.o[i]) && data.h[i] >= start && data.h[i] <= end && (w < 0 || data.w[i] === w)) n++;
       }
+      // Gray out offense checkboxes that can't show anything for this crime type
+      boxes.forEach((b) => b.parentElement.classList.toggle("empty", !inGroup.has(+b.value)));
+      // Two-color legend with "All crime"; per-offense swatches with street / non-street
+      legend.hidden = type !== "All crime";
+      panel.classList.toggle("by-type", type === "All crime");
       document.getElementById("shown").textContent = `${n.toLocaleString()} incidents shown`;
 
       if (!map.getLayer("dots")) return;
@@ -72,7 +102,9 @@ fetch("data/map1.json")
         [">=", ["get", "h"], start],
         ["<=", ["get", "h"], end]];
       if (w >= 0) rules.push(["==", ["get", "w"], w]);
+      if (type !== "All crime") rules.push(["==", ["get", "st"], type === "Street crime" ? 1 : 0]);
       map.setFilter("dots", rules);
+      map.setPaintProperty("dots", "circle-color", dotColor());
     }
     for (const el of [day, startHour, endHour, ...boxes]) el.addEventListener("input", update);
     document.getElementById("all").onclick = () => { boxes.forEach((b) => (b.checked = true)); update(); };
@@ -88,7 +120,7 @@ fetch("data/map1.json")
       const features = data.lon.map((lon, i) => ({
         type: "Feature",
         geometry: { type: "Point", coordinates: [lon, data.lat[i]] },
-        properties: { i, o: data.o[i], w: data.w[i], h: data.h[i] },
+        properties: { i, o: data.o[i], w: data.w[i], h: data.h[i], st: isStreet[i] },
       }));
       map.addSource("incidents", { type: "geojson", data: { type: "FeatureCollection", features } });
       map.addLayer({
@@ -97,7 +129,7 @@ fetch("data/map1.json")
         source: "incidents",
         paint: {
           "circle-radius": ["interpolate", ["linear"], ["zoom"], 10, 2.5, 15, 6],
-          "circle-color": ["match", ["get", "o"], ...data.colors.flatMap((c, k) => [k, c]), "#999"],
+          "circle-color": dotColor(),
           "circle-opacity": 0.85,
         },
       });

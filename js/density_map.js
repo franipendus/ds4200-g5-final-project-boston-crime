@@ -2,6 +2,9 @@
 const DENSITY_STYLE = "https://basemaps.cartocdn.com/gl/positron-gl-style/style.json";
 const DENSITY_ZOOM = 14.2;
 const PERIOD_NAMES = { all: "all hours", day: "daytime (6 AM – 6 PM)", night: "nighttime (6 PM – 6 AM)" };
+// Shared crime type toggle values (js/charts.js) -> data keys; counts are stored as n_<type>_<period>
+const TYPE_KEYS = { "All crime": "all", "Street crime": "street", "Non-street crime": "other" };
+const TYPE_WORDS = { all: "", street: "street-crime ", other: "non-street-crime " };
 
 fetch("data/density_map.json")
   .then((r) => r.json())
@@ -9,6 +12,8 @@ fetch("data/density_map.json")
     const home = data.snell;
     const map = new maplibregl.Map({ container: "density-map", style: DENSITY_STYLE, center: home, zoom: DENSITY_ZOOM });
     let period = "all";
+    let type = "all";
+    const key = () => `${type}_${period}`;
 
     // + / - zoom buttons and a home button that flies back to Snell (same buttons as the incident map)
     const controls = document.createElement("div");
@@ -44,36 +49,39 @@ fetch("data/density_map.json")
       new maplibregl.Marker({ element: el, anchor: "bottom", offset: [0, -3] }).setLngLat(top(ring)).addTo(map);
     }
 
-    // Legend: one swatch per class, then the reference marks
+    // Legend: one swatch per class of the chosen crime type, then the reference marks
     const legend = document.getElementById("density-legend");
-    legend.innerHTML =
-      "<b>Incidents per hexagon</b><div class='legend-note'>Each hexagon is about 0.02 sq mi (1–2 blocks)</div>" +
-      data.labels.map((lab, k) => `<div class="legend-row"><span class="hex-swatch" style="background:${data.colors[k]}"></span>${lab}</div>`).join("") +
-      "<div class='legend-row legend-gap'><span class='line-swatch'></span>Half-mile ring</div>" +
-      "<div class='legend-row'><span class='line-swatch dashed'></span>Campus edge (0.25 mi)</div>" +
-      "<div class='legend-note'>Colors are set from the hexagons inside the ring, so busier areas outside it all show as the darkest class. Same classes for all hours, day, and night.</div>";
+    const drawLegend = () => {
+      legend.innerHTML =
+        "<b>Incidents per hexagon</b><div class='legend-note'>Each hexagon is about 0.02 sq mi (1–2 blocks)</div>" +
+        data.labels[type].map((lab, k) => `<div class="legend-row"><span class="hex-swatch" style="background:${data.colors[k]}"></span>${lab}</div>`).join("") +
+        "<div class='legend-row legend-gap'><span class='line-swatch'></span>Half-mile ring</div>" +
+        "<div class='legend-row'><span class='line-swatch dashed'></span>Campus edge (0.25 mi)</div>" +
+        "<div class='legend-note'>Colors are set from the hexagons inside the ring, so busier areas outside it all show as the darkest class. Each crime type has its own classes; they stay the same for all hours, day, and night.</div>";
+    };
 
-    // Fill color by class: step through the breaks for the chosen period
-    const fillColor = (p) => {
-      const expr = ["step", ["get", "n_" + p], data.colors[0]];
-      data.breaks.forEach((b, k) => expr.push(b, data.colors[k + 1]));
+    // Fill color by class: step through the chosen crime type's breaks for the chosen key
+    const fillColor = () => {
+      const expr = ["step", ["get", "n_" + key()], data.colors[0]];
+      data.breaks[type].forEach((b, k) => expr.push(b, data.colors[k + 1]));
       return expr;
     };
-    const hasIncidents = (p) => [">", ["get", "n_" + p], 0];
+    const hasIncidents = () => [">", ["get", "n_" + key()], 0];
 
     const count = document.getElementById("density-count");
-    function setPeriod(p) {
-      period = p;
-      count.textContent = `${data.ring_totals[p].toLocaleString()} incidents within the half-mile ring, ${PERIOD_NAMES[p]}`;
+    function redraw() {
+      count.textContent = `${data.ring_totals[key()].toLocaleString()} ${TYPE_WORDS[type]}incidents within the half-mile ring, ${PERIOD_NAMES[period]}`;
+      drawLegend();
       if (!map.getLayer("hex-fill")) return;
-      map.setPaintProperty("hex-fill", "fill-color", fillColor(p));
-      map.setFilter("hex-fill", hasIncidents(p));
-      map.setFilter("hex-outline", hasIncidents(p));
+      map.setPaintProperty("hex-fill", "fill-color", fillColor());
+      map.setFilter("hex-fill", hasIncidents());
+      map.setFilter("hex-outline", hasIncidents());
       popup.remove();
       map.setFilter("hex-hover", ["==", ["get", "id"], -1]);
     }
     document.querySelectorAll("input[name='period']").forEach((el) =>
-      el.addEventListener("change", () => setPeriod(el.value)));
+      el.addEventListener("change", () => { period = el.value; redraw(); }));
+    crimeToggle(document.getElementById("density-type"), (t) => { type = TYPE_KEYS[t]; redraw(); });
 
     const popup = new maplibregl.Popup({ closeButton: false, closeOnClick: false });
 
@@ -85,13 +93,13 @@ fetch("data/density_map.json")
       map.addSource("hexes", { type: "geojson", data: data.hexes });
       map.addLayer({
         id: "hex-fill", type: "fill", source: "hexes",
-        paint: { "fill-color": fillColor(period), "fill-opacity": 0.75 },
-        filter: hasIncidents(period),
+        paint: { "fill-color": fillColor(), "fill-opacity": 0.75 },
+        filter: hasIncidents(),
       }, below);
       map.addLayer({
         id: "hex-outline", type: "line", source: "hexes",
         paint: { "line-color": "#ffffff", "line-width": 1 },
-        filter: hasIncidents(period),
+        filter: hasIncidents(),
       }, below);
       map.addLayer({
         id: "hex-hover", type: "line", source: "hexes",
@@ -113,15 +121,15 @@ fetch("data/density_map.json")
       map.on("mousemove", "hex-fill", (e) => {
         map.getCanvas().style.cursor = "pointer";
         const f = e.features[0].properties;
-        const n = f["n_" + period];
+        const n = f["n_" + key()];
         const perSqMi = Math.round(n / data.hex_area_sq_mi / 10) * 10;
         map.setFilter("hex-hover", ["==", ["get", "id"], f.id]);
         popup.setLngLat(e.lngLat)
           .setHTML(
             `<div class="map-popup"><b>${n} incident${n === 1 ? "" : "s"}</b>, ${PERIOD_NAMES[period]}` +
             `<br>≈ ${perSqMi.toLocaleString()} per sq mi` +
-            `<br>Most common: ${data.offenses[f["o_" + period]]}` +
-            `<br>Top street: ${data.streets[f["s_" + period]]}` +
+            `<br>Most common: ${data.offenses[f["o_" + key()]]}` +
+            `<br>Top street: ${data.streets[f["s_" + key()]]}` +
             `<br><span class="muted">${f.ring ? "Inside" : "Outside"} the half-mile ring</span></div>`)
           .addTo(map);
       });
@@ -132,7 +140,7 @@ fetch("data/density_map.json")
       });
     });
 
-    setPeriod(period);
+    redraw();
   })
   .catch((err) => {
     document.getElementById("density-map").textContent = "Could not load the density map: " + err;

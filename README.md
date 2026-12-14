@@ -7,9 +7,10 @@ DS4200 final project website: Boston crime incident reports, Sep 2017 - Aug 2018
 | Page | Section | Visualizations |
 |---|---|---|
 | `index.html` | Home | Introduction |
+| `overview.html` | Boston overview (citywide) | Viz 1, Viz 2, Map 1 |
+| `where.html` | Where it happens | Density map, Viz 6 |
 | `what.html` | What happens | Viz 3 |
-| `when.html` | When it happens | Viz 1, Viz 2, Viz 4 |
-| `where.html` | Where it happens | Map 1, Map 2, Viz 6 |
+| `when.html` | When it happens | Viz 4 |
 | `walk-home.html` | The walk home itself | Viz 5 |
 | `trends.html` | Trends | Viz 7 |
 | `summary.html` | Summary | Findings and future work |
@@ -20,7 +21,7 @@ DS4200 final project website: Boston crime incident reports, Sep 2017 - Aug 2018
 - `data/` holds data files that pages load (Map 1 uses `data/map1.json`, the density map uses `data/density_map.json`)
 - `js/` holds page scripts (`charts.js` draws the Altair charts, `map1.js` draws Map 1, `density_map.js` draws the density map)
 - `Project/` holds the notebooks that make the charts, plus `crime.csv`
-- Viz 7 (`Project/viz7.ipynb`) compares three school years, so it reads the full Kaggle download saved as `Project/crime 2.csv` ([Kaggle](https://www.kaggle.com/datasets/ankkur13/boston-crime-data)). That file is too big to commit and is in `.gitignore`.
+- Viz 7 (`Project/viz7.ipynb`) compares three school years, so it reads the full Kaggle download saved as `Project/crime 2.csv` ([Kaggle](https://www.kaggle.com/datasets/ankkur13/boston-crime-data)). It is committed in the repo (about 60 MB).
 
 ## Colors
 
@@ -36,7 +37,7 @@ The website's colors are at the top of `style.css`. If you change a color in one
 
 ### WebGL
 
-Map 1 is drawn with MapLibre, which needs WebGL (the browser's graphics acceleration). WebGL is built into the browser, not an extension, so there's nothing to install. If it's turned off, the Map 1 section on `where.html` comes up blank, including the offense checkboxes and the incident count.
+Map 1 is drawn with MapLibre, which needs WebGL (the browser's graphics acceleration). WebGL is built into the browser, not an extension, so there's nothing to install. If it's turned off, the Map 1 section on `overview.html` comes up blank, including the offense checkboxes and the incident count.
 
 To check, open https://get.webgl.org. If you don't see a spinning cube, turn WebGL on:
 
